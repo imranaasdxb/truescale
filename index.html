@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrueScale.ae — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:       #e05a20;
+      --orange-light: #f07840;
+      --orange-dim:   #e07040;
+      --dark:         #0d0f14;
+      --card-bg:      rgba(255,255,255,0.03);
+    }
+
+    body {
+      background: var(--dark);
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background ── */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .glow-top {
+      position: absolute;
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(220,80,30,0.18) 0%, transparent 65%);
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .glow-bottom-left {
+      position: absolute;
+      width: 450px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(220,80,30,0.08) 0%, transparent 70%);
+      bottom: 0;
+      left: -80px;
+    }
+    .glow-bottom-right {
+      position: absolute;
+      width: 350px;
+      height: 250px;
+      background: radial-gradient(ellipse, rgba(220,80,30,0.06) 0%, transparent 70%);
+      bottom: 80px;
+      right: -60px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 52px;
+      border-bottom: 0.5px solid rgba(255,255,255,0.06);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: #1a1c24;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0.5px solid rgba(255,255,255,0.1);
+    }
+    .logo-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 22px;
+    }
+    .bar { width: 5px; border-radius: 2px; }
+    .b1 { height: 10px; background: #f0a040; }
+    .b2 { height: 14px; background: #e06020; }
+    .b3 { height: 18px; background: #cc3d10; }
+    .b4 { height: 22px; background: #b82a00; }
+    .logo-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .logo-text span { color: var(--orange); }
+
+    .nav-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(220,80,30,0.12);
+      color: var(--orange-dim);
+      border: 0.5px solid rgba(220,80,30,0.28);
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: blink 1.6s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ── Main wrapper ── */
+    .main {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px 32px 60px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--orange-dim);
+      margin-bottom: 32px;
+    }
+    .hero-eyebrow .line {
+      width: 28px;
+      height: 1.5px;
+      background: var(--orange);
+    }
+
+    .hero-cs {
+      font-size: clamp(72px, 14vw, 148px);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -4px;
+      color: #fff;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .hero-cs .stroke {
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.18);
+      color: transparent;
+      display: block;
+    }
+    .hero-cs .solid {
+      color: #fff;
+      display: block;
+    }
+    .hero-cs .accent {
+      color: var(--orange);
+      display: block;
+    }
+
+    .hero-tagline {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+    .hero-tagline strong {
+      color: rgba(255,255,255,0.8);
+      font-weight: 500;
+    }
+
+    /* ── Email form ── */
+    .form-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 460px;
+      margin-bottom: 14px;
+    }
+    .form-row {
+      display: flex;
+      width: 100%;
+      gap: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 0.5px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+    }
+    .form-row:focus-within {
+      border-color: rgba(220,80,30,0.5);
+      box-shadow: 0 0 0 3px rgba(220,80,30,0.08);
+    }
+    .form-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #fff;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-row input::placeholder { color: rgba(255,255,255,0.28); }
+    .btn-notify {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 14px 26px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.2px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .btn-notify:hover { background: #c84d18; }
+    .form-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+    }
+
+    /* ── Toast ── */
+    #toast {
+      display: none;
+      position: fixed;
+      top: 80px;
+      right: 40px;
+      background: #0f1f0f;
+      border: 0.5px solid rgba(80,200,80,0.3);
+      color: #80d880;
+      font-size: 13px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      z-index: 999;
+    }
+
+    /* ── Countdown ── */
+    .countdown-section {
+      display: flex;
+      justify-content: center;
+      padding: 0 32px 72px;
+      position: relative;
+      z-index: 10;
+    }
+    .countdown-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .cd-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 44px;
+      position: relative;
+    }
+    .cd-block + .cd-block::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 0.5px;
+      background: rgba(255,255,255,0.08);
+    }
+    .cd-num {
+      font-size: clamp(42px, 6vw, 64px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -2px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-top: 8px;
+    }
+    .cd-colon {
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--orange);
+      opacity: 0.5;
+      padding: 0 4px;
+      line-height: 1;
+      animation: colonBlink 1s step-start infinite;
+    }
+    @keyframes colonBlink {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 0.1; }
+    }
+
+    /* ── Divider ── */
+    .section-divider {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 52px;
+      margin-bottom: 52px;
+    }
+    .section-divider .dl { flex: 1; height: 0.5px; background: rgba(255,255,255,0.07); }
+    .section-divider .dtag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ── Services ── */
+    .services-section {
+      position: relative;
+      z-index: 10;
+      padding: 0 52px 80px;
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .services-header h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .services-header p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.3);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 0.5px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 24px 22px;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(220,80,30,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .service-card:hover {
+      border-color: rgba(220,80,30,0.28);
+      background: rgba(220,80,30,0.04);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(220,80,30,0.1);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: var(--orange-dim);
+      font-size: 18px;
+    }
+    .service-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 6px;
+    }
+    .service-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.32);
+      line-height: 1.55;
+    }
+    .coming-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--orange-dim);
+      background: rgba(220,80,30,0.1);
+      border: 0.5px solid rgba(220,80,30,0.2);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-top: 10px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 22px 52px;
+      border-top: 0.5px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-text { font-size: 12px; color: rgba(255,255,255,0.22); }
+    .footer-aas {
+      font-size: 12px;
+      color: rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .aas-monogram {
+      font-size: 13px;
+      color: #a08840;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .hero { padding: 56px 20px 44px; }
+      .hero-cs { letter-spacing: -2px; }
+      .countdown-wrap { flex-wrap: wrap; border-radius: 12px; }
+      .cd-block { padding: 22px 28px; }
+      .cd-colon { display: none; }
+      .services-section { padding: 0 20px 60px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 20px 24px; flex-direction: column; align-items: flex-start; }
+      .section-divider { padding: 0 20px; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-layer">
+    <div class="grid-bg"></div>
+    <div class="glow-top"></div>
+    <div class="glow-bottom-left"></div>
+    <div class="glow-bottom-right"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast">✓ You're on the list — we'll be in touch!</div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="logo-area">
+      <div class="logo-icon">
+        <div class="logo-bars">
+          <div class="bar b1"></div>
+          <div class="bar b2"></div>
+          <div class="bar b3"></div>
+          <div class="bar b4"></div>
+        </div>
+      </div>
+      <span class="logo-text">TrueScale<span>.ae</span></span>
+    </div>
+    <div class="nav-pill">Launching Soon</div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="line"></span>
+        Digital Marketing · Dubai · GCC
+        <span class="line"></span>
+      </div>
+
+      <div class="hero-cs">
+        <span class="stroke">COMING</span>
+        <span class="solid">COMING</span>
+        <span class="accent">SOON.</span>
+      </div>
+
+      <p class="hero-tagline">
+        We help brands across the GCC grow with <strong>performance-driven digital marketing</strong>, bold creative strategy, and data-backed decisions.<br>
+        TrueScale.ae is almost here — be the first to know.
+      </p>
+
+      <div class="form-wrap">
+        <div class="form-row">
+          <input type="email" id="emailInput" placeholder="Enter your email address" />
+          <button class="btn-notify" onclick="handleSubmit()">Notify Me</button>
+        </div>
+        <div class="form-note">No spam, ever. Unsubscribe anytime.</div>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <div class="countdown-section">
+      <div class="countdown-wrap">
+        <div class="cd-block">
+          <div class="cd-num" id="d-days">--</div>
+          <div class="cd-label">Days</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-block">
+          <div class="cd-num" id="d-hours">--</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-block">
+          <div class="cd-num" id="d-mins">--</div>
+          <div class="cd-label">Minutes</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-block">
+          <div class="cd-num" id="d-secs">--</div>
+          <div class="cd-label">Seconds</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="section-divider">
+      <div class="dl"></div>
+      <div class="dtag">What's coming</div>
+      <div class="dl"></div>
+    </div>
+
+    <!-- Services -->
+    <section class="services-section">
+      <div class="services-header">
+        <h2>Everything your brand needs to grow.</h2>
+        <p>Here's a glimpse of what we're building for you.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+          <div class="service-name">Digital Marketing</div>
+          <div class="service-desc">End-to-end digital campaigns built for results and reach across the GCC.</div>
+          <div class="coming-tag">Coming Soon</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-share" aria-hidden="true"></i></div>
+          <div class="service-name">Social Media Management</div>
+          <div class="service-desc">Strategy, content, scheduling, and community management — all handled.</div>
+          <div class="coming-tag">Coming Soon</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-search" aria-hidden="true"></i></div>
+          <div class="service-name">SEO &amp; SEM</div>
+          <div class="service-desc">Rank higher, reach faster. Sustainable organic and paid search presence.</div>
+          <div class="coming-tag">Coming Soon</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+          <div class="service-name">Branding &amp; Strategy</div>
+          <div class="service-desc">Positioning, identity, and messaging that makes your brand impossible to ignore.</div>
+          <div class="coming-tag">Coming Soon</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-pencil" aria-hidden="true"></i></div>
+          <div class="service-name">Content Creation</div>
+          <div class="service-desc">Scroll-stopping content designed for your audience, platform, and goals.</div>
+          <div class="coming-tag">Coming Soon</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="ti ti-ad-2" aria-hidden="true"></i></div>
+          <div class="service-name">Paid Ads</div>
+          <div class="service-desc">Performance media across Meta, Google, TikTok, Snapchat, and beyond.</div>
+          <div class="coming-tag">Coming Soon</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-text">© 2025 TrueScale.ae · Dubai, UAE · All rights reserved</div>
+    <div class="footer-aas">
+      <span>Part of</span>
+      <span class="aas-monogram">AAS</span>
+      <span>Information Technology</span>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit() {
+      var input = document.getElementById('emailInput');
+      var val = input.value.trim();
+      if (!val || !val.includes('@')) {
+        input.style.boxShadow = '0 0 0 2px rgba(220,60,60,0.4)';
+        input.focus();
+        return;
+      }
+      input.style.boxShadow = '';
+      var t = document.getElementById('toast');
+      t.style.display = 'block';
+      setTimeout(function () { t.style.display = 'none'; }, 3500);
+      input.value = '';
+    }
+
+    document.getElementById('emailInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') handleSubmit();
+    });
+
+    var launch = new Date();
+    launch.setDate(launch.getDate() + 45);
+
+    function tick() {
+      var now  = new Date();
+      var diff = launch - now;
+      if (diff <= 0) return;
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('d-days').textContent  = String(d).padStart(2, '0');
+      document.getElementById('d-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('d-mins').textContent  = String(m).padStart(2, '0');
+      document.getElementById('d-secs').textContent  = String(s).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
